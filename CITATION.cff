@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this model, please cite it as below."
+title: "From Palm Oil to Packaging: scenario model of India-Malaysia chip and palm oil trade to 2040"
+type: software
+authors:
+  - family-names: Karmakar
+    given-names: Anurag
+    affiliation: "Department of International Studies, Political Science and History, CHRIST (Deemed to be University), Bengaluru"
+version: 1.0.0
+date-released: "2026-12-25"
+license: MIT
