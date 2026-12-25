@@ -1,0 +1,20 @@
+model,parameter,estimate
+Chip cycle,calm_mean,0.03251
+Chip cycle,calm_sd,0.04524
+Chip cycle,turbulent_mean,0.001935
+Chip cycle,turbulent_sd,0.1501
+Chip cycle,leave_calm,0.05952
+Chip cycle,leave_turbulent,0.3039
+Chip cycle,quarters,162
+Chip cycle,log_likelihood_gain,28.26
+Chip trend,trend_2026,0.6874
+Chip trend,trend_growth,0.05744
+Chip trend,growth,0.0626
+Palm oil price,half_life,2.041
+Palm oil price,price_volatility,0.2553
+Palm oil price,months,418
+Trade beta,beta,0.8638
+Trade beta,beta_sd,0.1737
+Trade beta,unexplained_growth,0.1688
+Trade beta,observations,44
+Share prices,volatility,0.3789

@@ -1,0 +1,7 @@
+,1,3,6
+No change from this month,27.1,40.9,54.9
+Past trend continues,27.4,40.6,52.3
+Average of the last three months,30.1,43.2,59.5
+Exponential smoothing,35.1,42.4,54.1
+"ARIMA (0,1,1)",32.7,46.1,59.2
+Kalman filter with trend,32.2,40.8,48.6

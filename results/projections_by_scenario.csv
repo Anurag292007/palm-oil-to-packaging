@@ -1,0 +1,13 @@
+scenario,year,low,middle,high,chance_exceeds_palm_pct
+L1 Institutional partnership,2030,1.623,3.318,7.169,53.27
+L1 Institutional partnership,2035,1.918,4.708,13.74,64.69
+L1 Institutional partnership,2040,2.599,7.374,26.07,75.64
+L2 Competitive coexistence,2030,1.312,2.681,5.863,41.75
+L2 Competitive coexistence,2035,1.039,2.546,7.504,37.52
+L2 Competitive coexistence,2040,0.9384,2.67,9.45,35.87
+L3 Long stall,2030,1.251,2.526,5.466,38.5
+L3 Long stall,2035,0.9285,2.23,6.544,32.21
+L3 Long stall,2040,0.7961,2.203,7.635,29.18
+L4 Shock-reconfigured,2030,1.299,2.686,5.914,42.26
+L4 Shock-reconfigured,2035,1.086,2.801,8.527,41.65
+L4 Shock-reconfigured,2040,0.9945,3.227,12.35,44.04

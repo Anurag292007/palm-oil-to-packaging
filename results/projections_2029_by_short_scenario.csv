@@ -1,0 +1,5 @@
+scenario,low,middle,high
+S1 Thin complementarity,1.887,3.498,6.698
+S2 Stall,1.335,2.46,4.688
+S3 Early competition,1.298,2.415,4.63
+S4 Shock-led realignment,1.32,2.538,5.091
