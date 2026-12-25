@@ -1,0 +1,145 @@
+# Every number the model uses, in one place.
+#
+# Each value carries a tag that says where it comes from:
+#   [data]       estimated from a public series (scripts/estimate_parameters.py repeats it)
+#   [source]     read in a cited document (see Appendix A and B of the paper)
+#   [judgement]  the author's judgement. Disagree? Change it here and run the model again.
+#   [original]   not printed in the paper, read from the original scripts
+#   [rebuilt]    not in the paper or in the parts of the original scripts that could be read.
+#                Chosen so that the original results come out. docs/METHODS.md explains each one.
+
+[run]
+paths = 200000          # simulated futures for trade (Section 9.5)
+plant_paths = 100000    # simulated futures for Indian plants (Section 10.2)
+seed = 20261224         # fixed, so everyone gets the same numbers [original]
+first_year = 2027
+last_year = 2040
+
+[scenarios]
+short = ["S1 Thin complementarity", "S2 Stall", "S3 Early competition", "S4 Shock-led realignment"]
+long  = ["L1 Institutional partnership", "L2 Competitive coexistence", "L3 Long stall", "L4 Shock-reconfigured"]
+short_odds = [0.42, 0.30, 0.16, 0.12]        # [judgement] Table B1
+links = [                                    # [judgement] Table B1: row = short term, column = long term
+  [0.42, 0.32, 0.14, 0.12],
+  [0.08, 0.30, 0.48, 0.14],
+  [0.10, 0.62, 0.14, 0.14],
+  [0.22, 0.22, 0.14, 0.42],
+]
+last_short_year = 2029
+# Yearly drift in India's share relative to the world chip market: low, most likely, high
+short_drift = [[0.00, 0.06, 0.14], [-0.10, -0.05, 0.00], [-0.12, -0.06, 0.01], [-0.20, -0.04, 0.12]]  # [judgement] Table B2
+long_drift  = [[0.00, 0.04, 0.09], [-0.08, -0.04, 0.01], [-0.08, -0.05, -0.02], [-0.12, -0.02, 0.08]]  # [judgement] Table B2
+odds_concentration = 17                      # [rebuilt] how firmly the odds are held in the 100,000 redraws
+
+[trade]
+chips_and_computers_2026 = 3.01              # [data] US$ billion, year to October 2026, HS 8542+8471+8473
+finished_chips_2026 = 2.02                   # [data] US$ billion, HS 8542 only
+palm_oil_2026 = 3.46                         # [data] US$ billion, HS 1511
+beta = 0.87                                  # [data] average of 0.86 (monthly) and 0.88 (yearly)
+beta_sd = 0.17                               # [data] standard error of the monthly estimate
+share_shock = 0.15                           # [judgement] data for 2016-25 give 17%, part of it noise
+
+[world_chips]
+sales_2026 = 1.80                            # [source] US$ trillion, WSTS autumn 2026 forecast
+growth = 0.063                               # [data] yearly log growth, 2005 to 2025
+trend_2026 = 0.687                           # [data] US$ trillion, log-linear trend 2006-25 read at 2026
+trend_growth = 0.0574                        # [data] slope of the same trend
+weight_on_growth_path = 0.5                  # [judgement] the other half returns to trend
+gap_kept = [0.50, 0.85]                      # [judgement] share of the gap to trend left each year (estimate: 0.70)
+industry_forecast_2027 = 2.6                 # [source] US$ trillion, WSTS
+weight_on_industry_forecast = 0.3333         # [judgement]
+calm_mean = 0.033                            # [data] quarterly growth
+calm_sd = 0.045                              # [data]
+turbulent_mean = 0.002                       # [data]
+turbulent_sd = 0.15                          # [data]
+leave_calm = 0.06                            # [data] chance per quarter
+leave_turbulent = 0.30                       # [data] chance per quarter
+start_turbulent = 1.0                        # [data] chance of starting turbulent: it has been since late 2025
+
+[palm_oil]
+price_now = 1013.6                           # [data] US$ a tonne, November 2026
+normal_price_2026 = 965                      # [rebuilt] level that prices are pulled back to
+price_trend = [0.01, 0.031]                  # [original] yearly growth of the normal price
+half_life = 2.0                              # [data] years for half of a price spike to fade
+price_volatility = 0.26                      # [data] a year
+volume = 3.15                                # [source] million tonnes, trend
+volume_growth = [-0.005, 0.014]              # [source] OECD-FAO for the upper end; lower end is judgement
+volume_now = 3.203                           # [data] million tonnes, year to October 2026
+volume_noise = 0.15                          # [rebuilt] yearly wobble of volumes around trend
+volume_carry_over = 0.6                      # [rebuilt] share of a good or bad year that lasts into the next
+political_cut_chance = [0.05, 0.10, 0.10, 0.14]  # [judgement] a year, for S1 to S4
+political_cut_size = 0.45                    # [source] size of the 2020 fall
+
+[delays]
+prior_mean = 6.0                             # [judgement] months
+prior_sd = 8.0                               # [judgement]
+project_sd = 6.0                             # [judgement] normal spread between projects
+observed = [14, 18, 18, 12]                  # [source] Micron, Jagiroad, Dholera, HCL-Foxconn
+
+[plants]
+curve_scale = 1.55                           # [judgement] shape of the ramp-up curve
+curve_power = 1.6                            # [judgement]
+years_to_mature = [3.5, 5.0, 8.0]            # range [judgement]; middle value [original]
+peak_use = [0.55, 0.79, 0.92]                # range [judgement]; middle value [rebuilt]
+further_delay = [3, 8]                       # [original] months: middle and spread, never below zero (averages 5)
+approved_capacity = 73.7                     # [source] million units a day
+failure_size = [0.0, 0.5]                    # [rebuilt] share of normal output if a plant falls far short
+
+[plants.jagiroad]
+capacity = 48.0                              # [source] million units a day
+start = 2027.0                               # [source] official start, January 2027
+failure_chance = 0.06                        # [rebuilt] chance of falling far short
+
+[[plants.others]]                            # capacities [source] Table A4; start dates [rebuilt]
+name = "CG Semi, Sanand"
+capacity = 15.1
+start = 2026.2
+delayed = false
+[[plants.others]]
+name = "Kaynes, Sanand"
+capacity = 6.3
+start = 2026.2
+delayed = false
+[[plants.others]]
+name = "Micron, Sanand"
+capacity = 2.0
+start = 2026.1
+delayed = false
+[[plants.others]]
+name = "CDIL, Mohali"
+capacity = 0.4
+start = 2026.0
+delayed = false
+[[plants.others]]
+name = "HCL-Foxconn, Jewar"
+capacity = 1.2
+start = 2028.0
+delayed = true
+[[plants.others]]
+name = "SiCSem, 3DGS and ASIP"
+capacity = 0.7
+start = 2027.5
+delayed = true
+
+[plants.second_programme]
+capacity = [0, 25, 70]                       # range [judgement]; middle value [rebuilt]. Million units a day
+start = 2031.0                               # [judgement]
+
+[plants.dholera]
+capacity = 50.0                              # [source] thousand wafers a month
+start = 2028.5                               # [source] official start, mid-2028
+delay = [9, 6]                               # middle [judgement], spread [original]. Months, never below zero
+years_to_mature = [4.0, 6.0, 8.0]            # range [judgement]; middle value [rebuilt]
+peak_use = [0.55, 0.78, 0.92]                # [rebuilt]
+failure_chance = 0.12                        # [judgement] chance of falling far short
+
+[option]
+interest = 0.07                              # [source] Indian government bonds
+erosion = 0.194                              # [data] from the plant model: how fast outside help loses value
+volatility = 0.379                           # [data] basket of Inari, Unisem and MPI, last 250 trading days
+years_to_deadline = 3.5                      # [judgement] decision date of mid-2030
+
+[game]
+# (India's payoff, Malaysia's payoff); 4 is best. [judgement] Table 4
+before_2030 = {partner_open = [4, 4], partner_guard = [2, 3], alone_open = [3, 1], alone_guard = [1, 2]}
+after_2030  = {partner_open = [3, 3], partner_guard = [1, 4], alone_open = [4, 1], alone_guard = [2, 2]}
